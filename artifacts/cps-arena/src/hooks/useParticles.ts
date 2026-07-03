@@ -21,9 +21,9 @@ export function useParticles(enabled: boolean, colorway: string, clickType: stri
       case 'matrix': return '0, 255, 102';
       case 'orange': return '255, 102, 0';
       case 'pink': return '255, 105, 180';
-      case 'gold': return '255, 215, 0';
+      case 'ocean': return '0, 119, 255';
       case 'red': return '255, 51, 51';
-      case 'white': return '240, 240, 255';
+      case 'light': return '99, 102, 241';
       case 'purple':
       default: return '255, 0, 127';
     }

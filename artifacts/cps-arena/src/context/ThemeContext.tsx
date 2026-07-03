@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 
-export type Colorway = 'purple' | 'cyan' | 'matrix' | 'orange' | 'pink' | 'gold' | 'red' | 'white';
+export type Colorway = 'purple' | 'cyan' | 'matrix' | 'orange' | 'pink' | 'ocean' | 'red' | 'light';
 export type ClickTargetSize = 'small' | 'medium' | 'large';
 export type ClickType = 'normal' | 'jitter' | 'butterfly' | 'drag';
 
@@ -23,6 +23,7 @@ const ThemeContext = createContext<ThemeContextProps | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [colorway, setColorway] = useState<Colorway>('purple');
+  // persist colorway across renders (light mode needs dark class removed)
   const [clickTargetSize, setClickTargetSize] = useState<ClickTargetSize>('medium');
   const [clickType, setClickType] = useState<ClickType>('normal');
   const [cpsTarget, setCpsTarget] = useState<number>(12);

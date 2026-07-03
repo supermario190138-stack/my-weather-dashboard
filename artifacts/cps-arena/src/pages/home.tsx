@@ -53,6 +53,13 @@ export default function Home() {
     return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
   };
 
+  const RELATED_TESTS = [
+    { label: 'การทดสอบคลิกโคฮี', desc: 'วัดความแม่นยำ CPS แบบ Kohi PvP 10 วินาที', href: '#kohi' },
+    { label: 'การทดสอบคลิกผีเสื้อ', desc: 'ตรวจสอบจังหวะนิ้วสลับกันเบาๆ', href: '#butterfly' },
+    { label: 'การทดสอบการคลิกแบบสั่น', desc: 'วัดการเคลื่อนไหวแบบสั่นไหว (Jitter)', href: '#jitter' },
+    { label: 'ลากคลิกทดสอบ', desc: 'ตรวจสอบการเคลื่อนไหวแบบลาก (Drag)', href: '#drag' },
+  ];
+
   return (
     <div className="min-h-[100dvh] w-full bg-background flex flex-col font-sans overflow-x-hidden selection:bg-primary/30">
       {/* HEADER (sticky top) */}
@@ -152,8 +159,67 @@ export default function Home() {
           <div className="flex-1 min-h-[350px]">
             <PerformanceBreakdown stats={cpsTest.stats} />
           </div>
+
+          {/* RELATED TESTS */}
+          <div className="bg-card border border-card-border rounded-xl overflow-hidden">
+            <div className="p-4 border-b border-card-border bg-black/20">
+              <h2 className="font-bold text-base text-foreground">การทดสอบที่เกี่ยวข้อง</h2>
+              <p className="text-xs text-muted-foreground mt-0.5">พัฒนาทักษะการคลิกของคุณด้วยโหมดเหล่านี้</p>
+            </div>
+            <div className="p-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {RELATED_TESTS.map(t => (
+                <a
+                  key={t.href}
+                  href={t.href}
+                  data-testid={`related-test-${t.href.slice(1)}`}
+                  className="flex flex-col p-3 rounded-lg bg-muted/40 hover:bg-muted border border-transparent hover:border-card-border transition-all group"
+                >
+                  <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">{t.label}</span>
+                  <span className="text-xs text-muted-foreground mt-0.5">{t.desc}</span>
+                  <span className="text-xs text-primary mt-1.5 opacity-0 group-hover:opacity-100 transition-opacity">ลองทำแบบทดสอบนี้ →</span>
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       </main>
+
+      {/* FOOTER */}
+      <footer className="border-t border-card-border bg-card/60 mt-6 py-8 px-6 text-xs text-muted-foreground">
+        <div className="max-w-[1600px] mx-auto grid grid-cols-2 sm:grid-cols-4 gap-6">
+          <div>
+            <p className="font-bold text-foreground mb-2">การนำทาง</p>
+            {['บ้าน', 'อัปเดตล่าสุด', 'เกี่ยวกับ'].map(l => (
+              <a key={l} href="#" className="block py-0.5 hover:text-primary transition-colors">{l}</a>
+            ))}
+          </div>
+          <div>
+            <p className="font-bold text-foreground mb-2">การทดสอบยอดนิยม</p>
+            {['การทดสอบคลิกโคฮี', 'การทดสอบการคลิกแบบสั่น', 'ลากคลิกทดสอบ', 'คลิกขวา CPS', 'การทดสอบดับเบิ้ลคลิก'].map(l => (
+              <a key={l} href="#" className="block py-0.5 hover:text-primary transition-colors">{l}</a>
+            ))}
+          </div>
+          <div>
+            <p className="font-bold text-foreground mb-2">ทรัพยากร</p>
+            {['นโยบายความเป็นส่วนตัว', 'เงื่อนไข', 'ติดต่อ'].map(l => (
+              <a key={l} href="#" className="block py-0.5 hover:text-primary transition-colors">{l}</a>
+            ))}
+          </div>
+          <div>
+            <p className="font-bold text-foreground mb-2">เชื่อมต่อ</p>
+            {['ทวิตเตอร์', 'ดิสคอร์ด', 'ยูทูบ'].map(l => (
+              <a key={l} href="#" className="block py-0.5 hover:text-primary transition-colors">{l}</a>
+            ))}
+          </div>
+        </div>
+        <div className="max-w-[1600px] mx-auto mt-6 pt-4 border-t border-card-border flex flex-col sm:flex-row items-center justify-between gap-2">
+          <span>© 2026 CPS Test — NAKO × IKU OS v11.1 EXPERT</span>
+          <span className="flex items-center gap-1.5">
+            <ShieldCheck className="w-3.5 h-3.5 text-green-400" />
+            ความเสถียรและความปลอดภัยสูงสุด
+          </span>
+        </div>
+      </footer>
     </div>
   );
 }

@@ -56,13 +56,11 @@ export default function CpsArena({
 
   const getRankBadge = (cps: number) => {
     if (cps === 0) return { label: 'เตรียมพร้อม', color: 'text-gray-400' };
-    if (cps <= 3) return { label: 'มือใหม่', color: 'text-green-400' };
-    if (cps <= 6) return { label: 'ปานกลาง', color: 'text-blue-400' };
-    if (cps <= 9) return { label: 'ดีมาก', color: 'text-purple-400' };
-    if (cps <= 12) return { label: 'เก่งมาก', color: 'text-pink-400' };
-    if (cps <= 15) return { label: 'ระดับโปร', color: 'text-orange-400' };
-    if (cps <= 20) return { label: 'สุดยอด', color: 'text-red-400' };
-    return { label: 'ตำนาน', color: 'text-yellow-400' };
+    if (cps < 4)  return { label: 'ต่ำกว่ามาตรฐาน', color: 'text-gray-400' };
+    if (cps <= 6) return { label: 'ผู้เริ่มต้น', color: 'text-green-400' };
+    if (cps <= 8) return { label: 'ชำนาญ', color: 'text-blue-400' };
+    if (cps <= 10) return { label: 'ผู้เชี่ยวชาญ', color: 'text-purple-400' };
+    return { label: 'มาสเตอร์', color: 'text-yellow-400' };
   };
 
   const currentRank = getRankBadge(currentCps);

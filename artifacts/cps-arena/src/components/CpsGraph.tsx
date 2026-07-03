@@ -16,9 +16,9 @@ export default function CpsGraph({ data, duration }: CpsGraphProps) {
       case 'matrix': return '#00ff66';
       case 'orange': return '#ff6600';
       case 'pink': return '#ff69b4';
-      case 'gold': return '#ffd700';
+      case 'ocean': return '#0077ff';
       case 'red': return '#ff3333';
-      case 'white': return '#f0f0ff';
+      case 'light': return '#6366f1';
       case 'purple':
       default: return '#00f0ff'; // Neon cyan accent fits well with purple by default
     }
