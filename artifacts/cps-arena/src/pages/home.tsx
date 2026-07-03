@@ -1,0 +1,159 @@
+import React, { useState, useEffect } from 'react';
+import { ShieldCheck, Activity } from 'lucide-react';
+import CpsArena from '@/components/CpsArena';
+import CpsGraph from '@/components/CpsGraph';
+import Leaderboard from '@/components/Leaderboard';
+import EngineConfig from '@/components/EngineConfig';
+import ColorwayPicker from '@/components/ColorwayPicker';
+import PerformanceBreakdown from '@/components/PerformanceBreakdown';
+import { useCpsTest } from '@/hooks/useCpsTest';
+
+export default function Home() {
+  const [fps, setFps] = useState<number>(60);
+  const [sessionTime, setSessionTime] = useState<number>(0);
+
+  const cpsTest = useCpsTest();
+
+  // FPS Counter
+  useEffect(() => {
+    let frameCount = 0;
+    let lastTime = performance.now();
+    let animationFrameId: number;
+
+    const calculateFps = (now: number) => {
+      frameCount++;
+      const elapsed = now - lastTime;
+      
+      if (elapsed >= 500) {
+        setFps(Math.round((frameCount * 1000) / elapsed));
+        frameCount = 0;
+        lastTime = now;
+      }
+      
+      animationFrameId = requestAnimationFrame(calculateFps);
+    };
+    
+    animationFrameId = requestAnimationFrame(calculateFps);
+    return () => cancelAnimationFrame(animationFrameId);
+  }, []);
+
+  // Session Timer
+  useEffect(() => {
+    const start = Date.now();
+    const interval = setInterval(() => {
+      setSessionTime(Math.floor((Date.now() - start) / 1000));
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const formatTime = (seconds: number) => {
+    const h = Math.floor(seconds / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
+    const s = seconds % 60;
+    return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+  };
+
+  return (
+    <div className="min-h-[100dvh] w-full bg-background flex flex-col font-sans overflow-x-hidden selection:bg-primary/30">
+      {/* HEADER (sticky top) */}
+      <header className="sticky top-0 z-50 w-full border-b border-card-border bg-background/80 backdrop-blur-md px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="flex items-center gap-4">
+          {/* Logo badge */}
+          <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-purple-900 border border-primary/30 shadow-[0_0_15px_rgba(255,0,127,0.4)]">
+            <div className="absolute inset-0 bg-primary/20 animate-pulse rounded-xl" />
+            <span className="font-bold text-white z-10 text-sm tracking-wider">AI</span>
+          </div>
+          
+          <div className="flex flex-col">
+            <div className="flex items-center gap-2">
+              <h1 className="font-extrabold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-purple-400">
+                NAKO × IKU OS
+              </h1>
+              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-accent/20 text-accent border border-accent/30 code-font">
+                v11.1 EXPERT
+              </span>
+            </div>
+            <p className="text-xs text-muted-foreground font-medium">
+              Visual AI Studio & Advanced CPS Arena
+            </p>
+          </div>
+        </div>
+
+        {/* Realtime stats bar */}
+        <div className="flex items-center gap-4 bg-card px-4 py-2 rounded-lg border border-card-border text-xs code-font">
+          <div className="flex items-center gap-2">
+            <div className="relative w-2 h-2">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75 animate-ping"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+            </div>
+            <span className="text-green-400 font-sans">เสถียรสูงสุด (100%)</span>
+          </div>
+          
+          <div className="w-px h-4 bg-muted-border" />
+          
+          <div className="flex items-center gap-1.5">
+            <Activity className="w-3 h-3 text-muted-foreground" />
+            <span className="text-muted-foreground">FPS:</span>
+            <span className="text-white font-bold">{fps.toFixed(2)}</span>
+          </div>
+          
+          <div className="w-px h-4 bg-muted-border" />
+          
+          <div className="flex items-center gap-1.5">
+            <span className="text-muted-foreground">UPTIME:</span>
+            <span className="text-white font-bold">{formatTime(sessionTime)}</span>
+          </div>
+        </div>
+      </header>
+
+      {/* MAIN LAYOUT: 12-column grid */}
+      <main className="flex-1 max-w-[1600px] w-full mx-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        {/* LEFT COLUMN (7 cols) */}
+        <div className="lg:col-span-7 flex flex-col gap-6">
+          {/* CPS CLICK PLAYGROUND */}
+          <div className="h-[520px]">
+            <CpsArena 
+              testState={cpsTest.testState}
+              timeRemaining={cpsTest.timeRemaining}
+              clicks={cpsTest.clicks}
+              currentCps={cpsTest.currentCps}
+              personalBest={cpsTest.personalBest}
+              duration={cpsTest.duration}
+              setDuration={cpsTest.setDuration}
+              registerClick={cpsTest.registerClick}
+              resetTest={cpsTest.resetTest}
+            />
+          </div>
+
+          {/* REALTIME CPS GRAPH */}
+          <div className="h-[350px]">
+            <CpsGraph 
+              data={cpsTest.graphData} 
+              duration={cpsTest.duration} 
+            />
+          </div>
+
+          {/* GLOBAL LEADERBOARD */}
+          <div className="h-[400px]">
+            <Leaderboard userBest={cpsTest.personalBest} />
+          </div>
+        </div>
+
+        {/* RIGHT COLUMN (5 cols) */}
+        <div className="lg:col-span-5 flex flex-col gap-6">
+          {/* ENGINE CONFIGURATION */}
+          <EngineConfig />
+
+          {/* PREMIUM UI COLORWAYS */}
+          <ColorwayPicker />
+
+          {/* PERFORMANCE BREAKDOWN */}
+          <div className="flex-1 min-h-[350px]">
+            <PerformanceBreakdown stats={cpsTest.stats} />
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}

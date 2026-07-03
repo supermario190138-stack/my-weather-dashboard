@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "NAKO × IKU OS — Visual AI Studio & CPS Arena"
+version = "1.0.0"
+id = "artifacts/cps-arena"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21771
+
+[services.development]
+run = "pnpm --filter @workspace/cps-arena run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/cps-arena", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/cps-arena/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21771"
+BASE_PATH = "/"
